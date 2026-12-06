@@ -11,35 +11,35 @@ export function DonutGrafik({ veri, toplam }) {
   const r = 70;
   const cevre = 2 * Math.PI * r;
   const bosluk = veri.length > 1 ? 3 : 0;
-  let birikmis = 0;
+
+  // Her dilimin başlangıç noktası önceden hesaplanır (render sırasında değişken değiştirilmez)
+  const dilimler = veri.reduce((acc, d) => {
+    const baslangic = acc.length ? acc[acc.length - 1].baslangic + acc[acc.length - 1].uzunluk : 0;
+    return [...acc, { ...d, baslangic, uzunluk: (d.value / toplam) * cevre }];
+  }, []);
 
   const secili = aktif != null ? veri[aktif] : null;
 
   return (
     <svg viewBox="0 0 200 200" className="donut" role="img" aria-label="Kategori dağılımı grafiği">
       <g transform="rotate(-90 100 100)">
-        {veri.map((d, i) => {
-          const uzunluk = (d.value / toplam) * cevre;
-          const parca = (
-            <circle
-              key={d.name}
-              cx="100" cy="100" r={r}
-              fill="none"
-              stroke={d.color}
-              strokeWidth={aktif === i ? 30 : 24}
-              strokeDasharray={`${Math.max(uzunluk - bosluk, 0.5)} ${cevre}`}
-              strokeDashoffset={-birikmis}
-              onMouseEnter={() => setAktif(i)}
-              onMouseLeave={() => setAktif(null)}
-              onClick={() => setAktif(aktif === i ? null : i)}
-              style={{ transition: 'stroke-width .2s', cursor: 'pointer' }}
-            >
-              <title>{`${d.name}: ${para(d.value)}`}</title>
-            </circle>
-          );
-          birikmis += uzunluk;
-          return parca;
-        })}
+        {dilimler.map((d, i) => (
+          <circle
+            key={d.name}
+            cx="100" cy="100" r={r}
+            fill="none"
+            stroke={d.color}
+            strokeWidth={aktif === i ? 30 : 24}
+            strokeDasharray={`${Math.max(d.uzunluk - bosluk, 0.5)} ${cevre}`}
+            strokeDashoffset={-d.baslangic}
+            onMouseEnter={() => setAktif(i)}
+            onMouseLeave={() => setAktif(null)}
+            onClick={() => setAktif(aktif === i ? null : i)}
+            style={{ transition: 'stroke-width .2s', cursor: 'pointer' }}
+          >
+            <title>{`${d.name}: ${para(d.value)}`}</title>
+          </circle>
+        ))}
       </g>
       <text x="100" y="94" textAnchor="middle" className="donut-etiket">{secili ? secili.name : 'Toplam'}</text>
       <text x="100" y="116" textAnchor="middle" className="donut-deger tutar">{para(secili ? secili.value : toplam)}</text>
