@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Cüzdanım — kişisel harcama, gelir ve bütçe takip uygulaması" />
+    <meta name="theme-color" content="#e0f0fa" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Cüzdanım</title>
+    <script>
+      // Tema, React yüklenmeden uygulanır → açılışta beyaz ekran yanıp sönmesi olmaz
+      try {
+        var t = JSON.parse(localStorage.getItem('tema'));
+        if (t === true || (t === null && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('koyu');
+        }
+        if (JSON.parse(localStorage.getItem('gizli')) === true) document.documentElement.classList.add('gizli');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

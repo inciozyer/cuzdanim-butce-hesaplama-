@@ -1,0 +1,72 @@
+/* Genel sıfırlama ve tema değişkenleri.
+   (Vite şablonundan kalan #root genişliği, büyük h1/h2 boyutları vb. kaldırıldı;
+   uygulamanın kendi tasarımıyla çakışıyordu.) */
+
+:root {
+  --sayfa-bg: #e0f0fa;
+  --kap-bg: #f2f7fc;
+  --baslik: #1a2c42;
+  --golge: 0 20px 50px rgba(0, 0, 0, 0.15);
+
+  --lacivert: #0b1a30;
+  --lacivert-2: #162a47;
+  --lacivert-3: #1b3a61;
+  --soluk: #6a82a0;
+  --soluk-2: #8e9eab;
+  --mavi: #2788db;
+  --mavi-acik: #3498db;
+  --yesil: #2ecc71;
+  --yesil-koyu: #27ae60;
+  --kirmizi: #e74c3c;
+  --kirmizi-acik: #ff7675;
+  --sari: #f1c40f;
+  --mor: #9b59b6;
+
+  color-scheme: light;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root.koyu {
+  --sayfa-bg: #050c17;
+  --kap-bg: #0d2242;
+  --baslik: #ffffff;
+  --golge: 0 20px 50px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--sayfa-bg);
+  transition: background-color 0.3s;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mavi-acik);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
